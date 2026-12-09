@@ -1,3 +1,9 @@
+export type PortfolioCategory = {
+  id: string;
+  slug: string;
+  name: string;
+  sortOrder: number;
+};
 export type ProductImage = { url: string; alt: string };
 export type Product = {
   id: string;
@@ -14,6 +20,8 @@ export type PortfolioEntry = Pick<
   "id" | "slug" | "name" | "description" | "images" | "highlightImageUrl"
 > & {
   sourceProductId: string | null;
+  categoryId?: string | null;
+  category?: PortfolioCategory | null;
 };
 export type TerrariumItem = {
   id: string;

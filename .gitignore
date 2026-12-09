@@ -45,3 +45,13 @@ Thumbs.db
 VALIDATION.md
 validation.md
 AGENTS.md
+
+# Local database archives, credentials and HTTP captures
+backups/
+*.pgdump
+*.pgdump.enc
+*.ptbackup
+*.ptbackup.partial
+*.har
+.envrc
+.direnv/

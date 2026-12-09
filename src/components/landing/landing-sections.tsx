@@ -1,8 +1,11 @@
+import { PortfolioGroups } from "./portfolio-groups";
+import { groupPortfolio } from "@/lib/portfolio-groups";
+import type { PortfolioEntry, PortfolioCategory } from "@/lib/product-types";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { loadProducts, loadPortfolio } from "@/lib/product-catalog";
-import { portfolioCard, productCard } from "@/lib/product-presentation";
+import { loadProducts, loadPortfolio, loadPortfolioCategories } from "@/lib/product-catalog";
+import { productCard } from "@/lib/product-presentation";
 import type { TerrariumItem } from "@/lib/product-types";
 import { TerrariumGrid } from "@/components/products/terrarium-card";
 import { ContactActions } from "@/components/shared/shop-contact-actions";
@@ -39,24 +42,55 @@ function BotanicalStoryImage({ expanded = false }: { expanded?: boolean }) {
 }
 
 export async function PortfolioSection() {
-  let portfolio: TerrariumItem[] = [];
+  let portfolio: PortfolioEntry[] = [];
+  let categories: PortfolioCategory[] = [];
   let failed = false;
-  try { portfolio = (await loadPortfolio()).map(portfolioCard); } catch { failed = true; }
-  return <section id="portfolio" className={`${styles.section} ${styles.portfolio}`} aria-labelledby="portfolio-title">
-    <div className={`container ${styles.sectionContent}`}>
-      <SectionHeading
-        id="portfolio-title"
-        eyebrow="NHỮNG BỂ ĐÃ LÀM"
-        title={<>Mỗi bể,<br />một thế giới riêng.</>}
-        description="Những bể đã được Petite Terre chăm chút."
-        split
-      />
-      {portfolio.length ? <TerrariumGrid items={portfolio.slice(0, 4)} /> : <p>{failed ? "Chưa tải được Portfolio. Vui lòng thử lại sau." : "Shop đang cập nhật những bể đã làm."}</p>}
-      {portfolio.length ? <ModalAction label="Xem tất cả bể đã làm →" title="Những bể đã làm">
-        <TerrariumGrid items={portfolio} gallery />
-      </ModalAction> : null}
-    </div>
-  </section>;
+  try {
+    [portfolio, categories] = await Promise.all([
+      loadPortfolio(),
+      loadPortfolioCategories().catch(() => []),
+    ]);
+  } catch {
+    failed = true;
+  }
+  const groups = groupPortfolio(portfolio, categories);
+  return (
+    <section
+      id="portfolio"
+      className={`${styles.section} ${styles.portfolio}`}
+      aria-labelledby="portfolio-title"
+    >
+      <div className={`container ${styles.sectionContent}`}>
+        <SectionHeading
+          id="portfolio-title"
+          eyebrow="NHỮNG BỂ ĐÃ LÀM"
+          title={
+            <>
+              Mỗi bể,
+              <br />
+              một thế giới riêng.
+            </>
+          }
+          description="Những bể đã được Petite Terre chăm chút."
+          split
+        />
+        {portfolio.length ? (
+          <PortfolioGroups groups={groups} />
+        ) : (
+          <p>
+            {failed
+              ? "Chưa tải được Portfolio. Vui lòng thử lại sau."
+              : "Shop đang cập nhật những bể đã làm."}
+          </p>
+        )}
+        {portfolio.length ? (
+          <ModalAction label="Xem tất cả bể đã làm →" title="Những bể đã làm">
+            <PortfolioGroups groups={groups} gallery />
+          </ModalAction>
+        ) : null}
+      </div>
+    </section>
+  );
 }
 
 export async function AvailableTerrariumsSection() {

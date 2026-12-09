@@ -2,9 +2,18 @@ import "server-only";
 import { cache } from "react";
 import { loadBackendPages } from "./backend-pages";
 import { ApiError, backend } from "./terrala-api";
-import type { PortfolioEntry, Product } from "./product-types";
+import type {
+  PortfolioCategory,
+  PortfolioEntry,
+  Product,
+} from "./product-types";
 
-export const loadProducts = cache(() => loadBackendPages<Product>("/v1/products"));
+export const loadPortfolioCategories = cache(() =>
+  backend<PortfolioCategory[]>("/v1/portfolio-categories"),
+);
+export const loadProducts = cache(() =>
+  loadBackendPages<Product>("/v1/products"),
+);
 export const loadPortfolio = cache(() =>
   loadBackendPages<PortfolioEntry>("/v1/portfolio"),
 );
