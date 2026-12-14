@@ -31,7 +31,7 @@ export default async function ProductPage({ params }: Props) {
             <Link href="/">Trang chủ</Link>
           </li>
           <li>
-            <Link href="/#collection">Bể có sẵn</Link>
+            <Link href="/be-da-lam">Bể đã làm</Link>
           </li>
           <li aria-current="page">{product.name}</li>
         </ol>

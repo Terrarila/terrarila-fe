@@ -7,6 +7,7 @@ import styles from "./site-header.module.css";
 const navigation = [
   // { href: "/#collection", label: "Bể có sẵn" },
   // { href: "/#portfolio", label: "Bể đã làm" },
+  { href: "/be-da-lam", label: "Bể đã làm" },
   { href: "/about-us", label: "Về chúng tôi" },
   { href: "/tra-cuu", label: "Tra cứu yêu cầu" },
   { href: "/gop-y", label: "Góp ý" },

@@ -112,16 +112,16 @@ describe("Chi tiết sản phẩm", () => {
     ).toBeInTheDocument();
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
-  it("keeps unconfirmed price unset and displays API availability accurately", () => {
+  it("hides product prices and displays API availability accurately", () => {
     const { rerender } = render(<ProductInfo product={product} />);
-    expect(screen.getByText("Shop xác nhận giá")).toBeInTheDocument();
+    expect(screen.queryByText("Shop xác nhận giá")).not.toBeInTheDocument();
     expect(screen.getByText("Liên hệ để xác nhận")).toBeInTheDocument();
     rerender(
       <ProductInfo
         product={{ ...product, priceVnd: 280000, availability: "unavailable" }}
       />,
     );
-    expect(screen.getByText("280.000 ₫")).toBeInTheDocument();
+    expect(screen.queryByText("280.000 ₫")).not.toBeInTheDocument();
     expect(screen.getByText("Hiện chưa có sẵn")).toBeInTheDocument();
     expect(screen.queryByText("Có sẵn")).not.toBeInTheDocument();
   });

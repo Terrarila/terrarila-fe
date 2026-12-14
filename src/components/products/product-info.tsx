@@ -19,7 +19,8 @@ export function ProductInfo({ product }: { product: Product }) {
       <span className={styles.availability}>
         {availabilityLabels[product.availability]}
       </span>
-      <p className={styles.price}>{formatProductPrice(product.priceVnd)}</p>
+      <br /><br />
+      {/* <p className={styles.price}>{formatProductPrice(product.priceVnd)}</p> */}
       <div className={styles.description}>
         <h2>Về chiếc bể này</h2>
         <p>
@@ -35,9 +36,9 @@ export function ProductInfo({ product }: { product: Product }) {
         <p>Nhắn shop kèm tên bể để xác nhận tình trạng và thông tin đặt mua.</p>
         <ContactActions product={product.name} />
       </div>
-      <Link className={styles.customLink} href="/lam-theo-yeu-cau">
+      {/* <Link className={styles.customLink} href="/lam-theo-yeu-cau">
         Muốn một bố cục riêng? Thiết kế bể của bạn →
-      </Link>
+      </Link> */}
     </section>
   );
 }

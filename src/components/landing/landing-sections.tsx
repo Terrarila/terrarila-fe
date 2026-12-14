@@ -1,11 +1,8 @@
-import { PortfolioGroups } from "./portfolio-groups";
-import { groupPortfolio } from "@/lib/portfolio-groups";
-import type { PortfolioEntry, PortfolioCategory } from "@/lib/product-types";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { loadProducts, loadPortfolio, loadPortfolioCategories } from "@/lib/product-catalog";
-import { productCard } from "@/lib/product-presentation";
+import { loadProducts, loadPortfolio } from "@/lib/product-catalog";
+import { portfolioCard, productCard } from "@/lib/product-presentation";
 import type { TerrariumItem } from "@/lib/product-types";
 import { TerrariumGrid } from "@/components/products/terrarium-card";
 import { ContactActions } from "@/components/shared/shop-contact-actions";
@@ -42,18 +39,13 @@ function BotanicalStoryImage({ expanded = false }: { expanded?: boolean }) {
 }
 
 export async function PortfolioSection() {
-  let portfolio: PortfolioEntry[] = [];
-  let categories: PortfolioCategory[] = [];
+  let portfolio: TerrariumItem[] = [];
   let failed = false;
   try {
-    [portfolio, categories] = await Promise.all([
-      loadPortfolio(),
-      loadPortfolioCategories().catch(() => []),
-    ]);
+    portfolio = (await loadPortfolio()).map(portfolioCard);
   } catch {
     failed = true;
   }
-  const groups = groupPortfolio(portfolio, categories);
   return (
     <section
       id="portfolio"
@@ -75,7 +67,7 @@ export async function PortfolioSection() {
           split
         />
         {portfolio.length ? (
-          <PortfolioGroups groups={groups} />
+          <TerrariumGrid items={portfolio.slice(0, 8)} />
         ) : (
           <p>
             {failed
@@ -84,9 +76,7 @@ export async function PortfolioSection() {
           </p>
         )}
         {portfolio.length ? (
-          <ModalAction label="Xem tất cả bể đã làm →" title="Những bể đã làm">
-            <PortfolioGroups groups={groups} gallery />
-          </ModalAction>
+          <Link href="/be-da-lam" className={`${styles.action} ${styles.outline}`}>Xem tất cả bể đã làm →</Link>
         ) : null}
       </div>
     </section>
