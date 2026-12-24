@@ -43,11 +43,10 @@
   text-wrap: balance;
 }
 
-/* Reserved for the two photos; no temporary image or invented caption. */
-.imageSpace {
+.image {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  background: var(--color-surface-alt);
+  height: auto;
 }
 
 @media (max-width: 760px) {
